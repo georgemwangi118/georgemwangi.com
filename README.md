@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# George Mwangi — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My personal portfolio site: a single-page overview of my work as a full-stack software engineer building digital banking, Banking-as-a-Service and mobile products.
 
-## Available Scripts
+**Live:** [georgemwangi.netlify.app](https://georgemwangi.netlify.app/)
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- [React 18](https://react.dev/) (Create React App)
+- [Tailwind CSS 3](https://tailwindcss.com/) for all styling, with a custom dark indigo / violet theme
+- Inter and JetBrains Mono from Google Fonts
+- Inline SVG icons and a small `IntersectionObserver` component for scroll-in animations, with no UI or animation libraries
+- Hosted on [Netlify](https://www.netlify.com/)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## What's on the page
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Section | Contents |
+|---|---|
+| **Hero** | Name, tagline, availability, social links and a code-card summary |
+| **About** | Short bio, education, headline stats and an illustrated mobile-banking graphic |
+| **Experience** | Timeline of roles with achievements and tech used |
+| **Systems I've built** | Professional work (proprietary, so described rather than linked) |
+| **Skills** | Grouped by languages, frontend, mobile, backend, databases, cloud and practices |
+| **Side projects** | Personal projects with screenshots, live demos and source links |
+| **Contact** | Email and LinkedIn |
 
-### `npm test`
+The layout is responsive, with a mobile menu, keyboard focus styles and reduced-motion support.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project structure
 
-### `npm run build`
+```
+public/
+  images/            Project screenshots
+  index.html         Page shell, metadata and fonts
+src/
+  data/profile.js    All site content (edit this to update the portfolio)
+  components/        One component per section, plus shared pieces
+    Navbar.jsx  Hero.jsx  About.jsx  AppGraphic.jsx  Experience.jsx
+    Work.jsx  Skills.jsx  Projects.jsx  Contact.jsx  Footer.jsx
+    Section.jsx  Reveal.jsx  Socials.jsx  Icons.jsx
+  App.js             Puts the sections together
+  index.css          Tailwind layers and shared component classes
+tailwind.config.js   Theme colours and fonts
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Requires Node.js 18 or newer (tested on Node 24).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run eject`
+The site runs at [http://localhost:3000](http://localhost:3000) and reloads as you edit.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Updating the content
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Almost everything you see is in **`src/data/profile.js`**:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- `profile`: name, tagline, email and social links
+- `about` and `stats`: the About section
+- `experience`: jobs, with `points` (bullets) and `tech` (tags)
+- `work`: professional systems; set `featured: true` to make one card larger
+- `skills`: skill groups
+- `projects`: side projects; put the screenshot in `public/images/` and reference it as `/images/<file>`
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Building and deploying
 
-## Learn More
+```bash
+npm run build
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+This creates a production build in `build/`. The build passes with `CI=true`, so warnings don't break Netlify deploys.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Netlify settings when the repository is linked:
 
-### Code Splitting
+| Setting | Value |
+|---|---|
+| Branch | `main` |
+| Build command | `npm run build` |
+| Publish directory | `build` |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Every push to `main` then deploys automatically.
 
-### Analyzing the Bundle Size
+## Contact
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- LinkedIn: [george-mwangi-47057215b](https://www.linkedin.com/in/george-mwangi-47057215b/)
+- GitHub: [@georgemwangi118](https://github.com/georgemwangi118)
+- X: [@georges_code](https://x.com/georges_code)
